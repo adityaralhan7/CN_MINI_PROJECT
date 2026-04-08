@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exam Monitor Tracker</title>
+    <style>
+      body { font-family: Arial, sans-serif; width: 320px; padding: 12px; }
+      label { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; }
+      input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+      button { margin-top: 10px; width: 100%; padding: 10px; border: none; background: #0f766e; color: white; font-weight: 700; cursor: pointer; }
+      .stop { background: #b91c1c; }
+      .hint { font-size: 11px; color: #334155; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <h3>Exam Monitor Tracker</h3>
+    <label>Backend URL</label>
+    <input id="backendUrl" placeholder="http://localhost:5000" />
+
+    <label>Session ID</label>
+    <input id="sessionId" placeholder="Paste session id" />
+
+    <label>JWT Token</label>
+    <input id="token" placeholder="Paste student token" />
+
+    <button id="startBtn">Start Tracking</button>
+    <button id="stopBtn" class="stop">Stop Tracking</button>
+
+    <p class="hint">Start student exam login, then paste student token/session to capture external website activity.</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

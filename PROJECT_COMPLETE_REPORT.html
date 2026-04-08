@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CN Project Complete Report</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0f766e;
+      --brand-soft: #ccfbf1;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --safe: #166534;
+      --paper: #ffffff;
+      --line: #dbeafe;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f0fdfa 0%, var(--bg) 30%, #eef2ff 100%);
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 980px;
+      margin: 24px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(120deg, #0f766e, #0369a1);
+      color: #fff;
+      padding: 34px 38px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+    .content {
+      padding: 28px 38px 40px;
+    }
+    h2 {
+      margin: 26px 0 12px;
+      font-size: 22px;
+      color: #0b3b35;
+      border-bottom: 2px solid #d1fae5;
+      padding-bottom: 4px;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    p { margin: 7px 0; }
+    ul, ol { margin: 8px 0 10px 22px; }
+    li { margin: 4px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: #115e59;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .safe { color: var(--safe); font-weight: 700; }
+    .medium { color: var(--warn); font-weight: 700; }
+    .high { color: var(--danger); font-weight: 700; }
+    .small { color: var(--muted); font-size: 13px; }
+    .footer {
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #dbeafe;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th { background: #ecfeff; text-align: left; }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; border: none; box-shadow: none; border-radius: 0; }
+      h2, h3 { page-break-after: avoid; }
+      .card, table, ul, ol { page-break-inside: avoid; }
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero, .content { padding: 20px; }
+      .hero h1 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>Smart Secure Exam Monitoring System</h1>
+      <p>Complete Technical Report | CN Final Year Project | Date: March 31, 2026</p>
+    </section>
+
+    <section class="content">
+      <h2>1. Project Description</h2>
+      <p>
+        This project is a full-stack exam monitoring platform that <strong>logs and analyzes candidate behavior during online tests</strong>
+        without hard-blocking websites. Instead of intrusive lock-down behavior, it captures user and network activity,
+        computes a cheating-risk score, classifies risk level, and presents evidence to invigilators/admins.
+      </p>
+      <p>
+        The system combines browser/app events, optional extension tracking, and optional local proxy tracking to provide
+        broad visibility into candidate behavior in real exam sessions.
+      </p>
+
+      <h2>2. Problem Statement Solved</h2>
+      <ul>
+        <li>Traditional online tests often cannot observe activity outside the test tab, creating blind spots.</li>
+        <li>Strict lock-down browsers can be disruptive and difficult to deploy in mixed environments.</li>
+        <li>Invigilators need objective, auditable evidence rather than only suspicion.</li>
+      </ul>
+      <h3>Solution Provided</h3>
+      <ul>
+        <li>Monitored session lifecycle: login -> activity capture -> logout/finalization.</li>
+        <li>Activity logging from multiple sources: web app events, browser extension, and local proxy mode.</li>
+        <li>Automatic risk scoring and reason generation.</li>
+        <li>Admin dashboard, timeline inspection, analytics charts, and downloadable PDF audit reports.</li>
+      </ul>
+
+      <h2>3. Goals and Scope</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Primary Goals</h3>
+          <ul>
+            <li>Monitor exam behavior in near real-time.</li>
+            <li>Flag risky/prohibited activity without blocking user browsing.</li>
+            <li>Provide transparent scoring logic and evidence trail.</li>
+            <li>Support quick admin review and report export.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scope Boundaries</h3>
+          <ul>
+            <li>Designed for monitoring and review, not device forensics.</li>
+            <li>Prohibited domains are highlighted, not blocked.</li>
+            <li>Role model includes student/invigilator/examiner/admin.</li>
+            <li>Focused on Computer Networks exam workflow demo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>4. Technology Stack</h2>
+      <h3>Backend</h3>
+      <p>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express 5</span>
+        <span class="tag">MongoDB + Mongoose</span>
+        <span class="tag">JWT Auth</span>
+        <span class="tag">Socket.IO</span>
+        <span class="tag">PDFKit</span>
+        <span class="tag">UA-Parser</span>
+      </p>
+      <h3>Frontend</h3>
+      <p>
+        <span class="tag">React 18</span>
+        <span class="tag">Vite 5</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Axios</span>
+        <span class="tag">Recharts</span>
+        <span class="tag">Socket.IO Client</span>
+      </p>
+      <h3>Monitoring and Tooling</h3>
+      <p>
+        <span class="tag">Chrome Extension (MV3)</span>
+        <span class="tag">Node HTTP/HTTPS Proxy</span>
+        <span class="tag">PowerShell Automation</span>
+      </p>
+
+      <h2>5. System Architecture</h2>
+      <ol>
+        <li>Student logs in; backend creates a monitored session and issues JWT.</li>
+        <li>Activity events are posted to API (<span class="mono">/activity</span>) from app/extension.</li>
+        <li>Optional proxy monitor logs destination hosts via <span class="mono">/activity/network</span> or manual <span class="mono">/activity</span>.</li>
+        <li>Admin clients receive real-time events through Socket.IO channels.</li>
+        <li>On logout, score engine evaluates all session logs and stores risk outputs.</li>
+        <li>Admin reviews timeline/analytics and can export PDF audit report.</li>
+      </ol>
+
+      <h2>6. Modules and Components</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Responsibility</th>
+            <th>Key Files</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Auth & Session</td>
+            <td>Login, JWT issuance, session create/finalize, duration and score persistence</td>
+            <td>authController, middleware/auth, Session model</td>
+          </tr>
+          <tr>
+            <td>Activity Ingestion</td>
+            <td>Stores tab/web/network events with timing, status, domain, source context</td>
+            <td>activityController, ActivityLog model</td>
+          </tr>
+          <tr>
+            <td>Score Engine</td>
+            <td>Rule-based cheating risk scoring and reason generation</td>
+            <td>services/scoreEngine</td>
+          </tr>
+          <tr>
+            <td>Admin Analytics</td>
+            <td>User session search, activity summary, timeline, tables, charts</td>
+            <td>adminController, sessionController, React pages/components</td>
+          </tr>
+          <tr>
+            <td>Reporting</td>
+            <td>Session PDF generation with summary + timeline evidence</td>
+            <td>reportController</td>
+          </tr>
+          <tr>
+            <td>Exam Module</td>
+            <td>Computer Networks MCQ delivery and submission scoring</td>
+            <td>examController, cnQuestions, StudentExamPage</td>
+          </tr>
+          <tr>
+            <td>Network Agent</td>
+            <td>Proxy-based host capture for external browsing visibility</td>
+            <td>proxy-monitor.js + PowerShell scripts</td>
+          </tr>
+          <tr>
+            <td>Browser Extension</td>
+            <td>Tab switch and active URL tracking with configurable session token/id</td>
+            <td>manifest, background, popup</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>7. Data Model Summary</h2>
+      <h3>User</h3>
+      <ul>
+        <li>username (unique, lowercase), role (student/invigilator/examiner/admin)</li>
+      </ul>
+      <h3>Session</h3>
+      <ul>
+        <li>Identity and metadata: user, username, role, IP, user-agent, parsed device info</li>
+        <li>Lifecycle: loginTime, logoutTime, totalSessionDurationSeconds</li>
+        <li>Risk outputs: cheatingScore, riskLevel, reasons[], counts (sites/activities/prohibited)</li>
+        <li>Exam section: submitted status, score, totalQuestions, detailed answer evaluation</li>
+      </ul>
+      <h3>ActivityLog</h3>
+      <ul>
+        <li>Session/user mapping, URL/domain, time interval, duration, timestamp</li>
+        <li>Status: NORMAL or PROHIBITED</li>
+        <li>Event types: WEB_VISIT, TAB_SWITCH, TAB_HIDDEN, TAB_VISIBLE, WINDOW_BLUR, WINDOW_FOCUS, NETWORK_REQUEST</li>
+      </ul>
+
+      <h2>8. Key Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Candidate Side</h3>
+          <ul>
+            <li>Login starts monitored session automatically.</li>
+            <li>CN MCQ test with 10 questions and score feedback.</li>
+            <li>Periodic and event-driven activity logging every 30 seconds.</li>
+            <li>Simple copy buttons for session ID and JWT in network monitor mode.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Admin/Invigilator Side</h3>
+          <ul>
+            <li>Search candidate by username and fetch all sessions.</li>
+            <li>Live activity event counter via Socket.IO.</li>
+            <li>Per-session detail cards, risk badge, reason list.</li>
+            <li>Timeline, table, and chart-based behavioral analytics.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Risk and Compliance</h3>
+          <ul>
+            <li>Prohibited domains list currently includes chat.openai.com and gemini.google.com.</li>
+            <li>Prohibited access is flagged, highlighted, and scored.</li>
+            <li>Audit report PDF includes timeline evidence and reasons.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operational Features</h3>
+          <ul>
+            <li>PowerShell one-command launcher for backend + frontend + monitoring browser.</li>
+            <li>Deterministic per-user proxy port allocation for multi-candidate usage.</li>
+            <li>Automatic restart loop for proxy stability.</li>
+            <li>MongoDB URI support with in-memory fallback for zero-friction demos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>9. Cheating Score Engine (Implemented Rules)</h2>
+      <p>Score is computed from sorted activity logs and stored at session finalization:</p>
+      <ul>
+        <li>Visited prohibited website at least once: +30</li>
+        <li>More than 10 unique websites: +20</li>
+        <li>Rapid switching (gap between activities <= 30 seconds, at least 4 times): +15</li>
+        <li>Inactivity gaps (gap >= 5 minutes, at least 2 times): +10</li>
+      </ul>
+      <p>Risk levels:</p>
+      <ul>
+        <li><span class="safe">SAFE</span>: score &lt; 45</li>
+        <li><span class="medium">MEDIUM</span>: 45 to 69</li>
+        <li><span class="high">HIGH</span>: 70 and above</li>
+      </ul>
+
+      <h2>10. API Overview</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Route</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>POST</td><td>/login</td><td>Create user/session and return JWT + session metadata</td></tr>
+          <tr><td>POST</td><td>/activity</td><td>Log authenticated activity record for a session</td></tr>
+          <tr><td>POST</td><td>/activity/network</td><td>Auto-bind and log network host activity for active student session</td></tr>
+          <tr><td>POST</td><td>/logout</td><td>Finalize session, compute score and risk, emit final events</td></tr>
+          <tr><td>GET</td><td>/exam/questions</td><td>Fetch MCQ set (sanitized, no answers)</td></tr>
+          <tr><td>POST</td><td>/exam/submit</td><td>Evaluate answers, store exam result in session</td></tr>
+          <tr><td>GET</td><td>/admin/user/:username</td><td>Fetch all sessions for one user (admin route)</td></tr>
+          <tr><td>GET</td><td>/admin/session/:sessionId/activity-summary</td><td>Aggregated activity summary and switches</td></tr>
+          <tr><td>GET</td><td>/session/:id/timeline</td><td>Session lifecycle + activity timeline events</td></tr>
+          <tr><td>GET</td><td>/session/:id/report/pdf</td><td>Generate downloadable audit report PDF</td></tr>
+        </tbody>
+      </table>
+
+      <h2>11. Real-Time Eventing</h2>
+      <ul>
+        <li>Socket.IO channel <span class="mono">admins</span>: activity_logged, session_started, session_finalized.</li>
+        <li>Socket.IO channel <span class="mono">session:&lt;sessionId&gt;</span>: activity_logged, session_finalized.</li>
+        <li>Frontend dashboard subscribes to admin events; session details page subscribes to session events.</li>
+      </ul>
+
+      <h2>12. Monitoring Modes</h2>
+      <h3>Mode A: Web App Event Tracking</h3>
+      <ul>
+        <li>Logs visibility and focus/blur transitions plus periodic web-visit intervals.</li>
+        <li>No browser extension required.</li>
+      </ul>
+      <h3>Mode B: Browser Extension Tracking</h3>
+      <ul>
+        <li>Chrome extension tracks active tab URL switches and focus loss events.</li>
+        <li>Configurable backend URL, session ID, token from popup.</li>
+      </ul>
+      <h3>Mode C: Local Network Proxy Tracking</h3>
+      <ul>
+        <li>Node proxy captures outbound destination hosts from browser traffic.</li>
+        <li>Can run manual mode (sessionId + token) or auto mode (latest active student session / username filter).</li>
+        <li>PowerShell launchers automate proxy startup and monitored browser profile isolation.</li>
+      </ul>
+
+      <h2>13. Setup and Execution</h2>
+      <h3>Standard Development</h3>
+      <ol>
+        <li>Backend: <span class="mono">cd backend</span>, <span class="mono">npm install</span>, <span class="mono">npm run dev</span></li>
+        <li>Frontend: <span class="mono">cd frontend</span>, <span class="mono">npm install</span>, <span class="mono">npm run dev</span></li>
+        <li>Optional seed: <span class="mono">cd backend</span>, <span class="mono">npm run seed</span></li>
+      </ol>
+      <h3>One-Command User Monitor</h3>
+      <p>
+        Root script <span class="mono">start-user-monitor.ps1</span> validates backend/frontend availability,
+        repairs misconfigured Vite process if needed, and launches user-specific candidate monitor flow.
+      </p>
+
+      <h2>14. Security and Access Control</h2>
+      <ul>
+        <li>JWT required for protected routes using Bearer authorization.</li>
+        <li>Admin-only endpoints guarded by role-based middleware.</li>
+        <li>Role assignment logic maps username admin to admin role; others default to selected role or student.</li>
+        <li>Session evidence contains IP and user-agent metadata for traceability.</li>
+      </ul>
+
+      <h2>15. Sample Data and Demonstration Readiness</h2>
+      <ul>
+        <li>Seeder creates 20+ student users plus admin.</li>
+        <li>Generates 120 sessions with mixed normal/cheating behavior patterns.</li>
+        <li>Precomputes risk scores and reasons for realistic dashboard analytics.</li>
+      </ul>
+
+      <h2>16. Strengths of This Project</h2>
+      <ul>
+        <li>Practical blend of usability and monitoring (flagging over blocking).</li>
+        <li>Multiple independent monitoring channels increase observability.</li>
+        <li>Clear, explainable risk model suitable for academic review.</li>
+        <li>Admin-focused UI with timeline, summaries, charts, and exportable evidence.</li>
+        <li>Robust local run scripts for demos and viva presentations.</li>
+      </ul>
+
+      <h2>17. Current Limitations</h2>
+      <ul>
+        <li>Rule-based scoring is deterministic and may need calibration per institution policy.</li>
+        <li>Prohibited domain list is static and currently small.</li>
+        <li>No tenant separation or centralized policy management yet.</li>
+        <li>Privacy/legal policy enforcement must be formalized before production use.</li>
+      </ul>
+
+      <h2>18. Suggested Future Enhancements</h2>
+      <ul>
+        <li>Configurable policy engine (weights, thresholds, prohibited domains, exam profiles).</li>
+        <li>Stronger anti-tamper and signed event telemetry.</li>
+        <li>Role-based dashboards for examiner vs invigilator with filtered views.</li>
+        <li>Anomaly detection and trend analytics over semesters.</li>
+        <li>Institution-wide reporting, retention policies, and audit logs.</li>
+      </ul>
+
+      <h2>19. Viva/Presentation Quick Summary</h2>
+      <p>
+        This project solves online exam monitoring by continuously capturing candidate behavior, scoring risk using explainable rules,
+        and giving invigilators a complete evidence timeline. It avoids hard blocking and instead enables transparent, auditable,
+        and practical monitoring through web events, extension events, and network-proxy visibility.
+      </p>
+
+      <div class="footer">
+        <p>Report generated from repository implementation details across backend, frontend, browser-extension, and network-agent modules.</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
